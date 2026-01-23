@@ -3,9 +3,7 @@ import post from "../models/postmodel.js";
 
 const postrouter = express.Router();
 
-/* =========================
-   GET all posts
-   ========================= */
+/* GET all posts */
 postrouter.get("/getPosts", async (req, res) => {
   try {
     const posts = await post.find();
@@ -15,9 +13,7 @@ postrouter.get("/getPosts", async (req, res) => {
   }
 });
 
-/* =========================
-   ADD new post
-   ========================= */
+/*ADD new post*/
 postrouter.post("/addPosts", async (req, res) => {
   try {
     const { title, content, authorEmail } = req.body;
@@ -25,7 +21,7 @@ postrouter.post("/addPosts", async (req, res) => {
     const newPost = new post({
       title,
       content,
-      authorEmail, // required because of schema validation
+      authorEmail,
     });
 
     await newPost.save();
@@ -35,9 +31,7 @@ postrouter.post("/addPosts", async (req, res) => {
   }
 });
 
-/* =========================
-   DELETE post by ID
-   ========================= */
+/*DELETE post by ID*/
 postrouter.delete("/delPosts/:id", async (req, res) => {
   try {
     const deletedPost = await post.findByIdAndDelete(req.params.id);
@@ -52,9 +46,8 @@ postrouter.delete("/delPosts/:id", async (req, res) => {
   }
 });
 
-/* =========================
-   UPDATE post by ID
-   ========================= */
+/*UPDATE post by ID */
+
 postrouter.patch("/post/:id", async (req, res) => {
   try {
     const updatedPost = await post.findByIdAndUpdate(

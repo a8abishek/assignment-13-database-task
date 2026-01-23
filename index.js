@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import postrouter from "./src/router/postRoutes.js";
 
 //import
-import DBConnection from "./config/dbconfig.js";
+import DBConnection from "./src/config/dbconfig.js";
 
 //setup app
 const app = express();
